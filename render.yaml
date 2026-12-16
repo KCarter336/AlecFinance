@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ledgerly
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: false
+    disk:
+      name: ledgerly-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PATH
+        value: /data/finance.db
+      - key: COOKIE_SECURE
+        value: "1"
